@@ -8,6 +8,7 @@ import Messages from '@/components/messages';
 import { cacheLife } from 'next/cache';
 import { Suspense } from 'react';
 import { connection } from 'next/server';
+import { getMessages, MessageDataProps } from '@/lib/messages';
 
 // [Deprecated]
 // It only for v14 and v15
@@ -35,6 +36,7 @@ async function Message() {
   // [IMPORTANT]
   // Component-based caching with `revalidate`
   // 'use cache';
+
   // [IMPORTANT]
   // Deactivate data cache
   // cacheLife({ revalidate: 5 });
@@ -55,7 +57,8 @@ async function Message() {
   // if these two requests are sent with exactly the same configuration.
   // Now these have the different configuration
   // headers: {'X-ID': 'page' | 'layout'}
-  const response = await fetch('http://localhost:8080/messages', {
+
+  // const response = await fetch('http://localhost:8080/messages', {
     // Once we remove `headers` which has the different property values
     // in the fetch functions of page.tsx and layout.tsx,
     // we will have only one request! (v16 and v14. not v15 -> still two requests)
@@ -82,7 +85,7 @@ async function Message() {
     // 6) Generating RSC payload (by default)
 
     // (Examples)
-    cache: 'force-cache',
+    // cache: 'force-cache',
     // next: {
     //   // no caching
     //   // revalidate: false,
@@ -90,9 +93,13 @@ async function Message() {
     //   // caching 10 seconds and then throwing out the cached data.
     //   revalidate: 10,
     // }
-  });
+  // });
 
-  const messages = await response.json();
+  // const messages = await response.json();
+
+  // [Using internal backend]  
+  // In production mode, it is cached.
+  const messages = getMessages() as MessageDataProps[];
 
   if (!messages || messages.length === 0) {
     return <p>No messages found</p>;

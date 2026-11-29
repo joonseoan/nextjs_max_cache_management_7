@@ -1,13 +1,19 @@
+import { getMessages, MessageDataProps } from "@/lib/messages";
 import { ReactNode, Suspense } from "react";
 
 async function MessageCount() {
-  const response = await fetch('http://localhost:8080/messages', {
+  // [Using external backend]
+  // const response = await fetch('http://localhost:8080/messages', {
     // headers: {
     //   'X-ID': 'layout',
     // },
-    cache: 'force-cache',
-  });
-  const messages = await response.json();
+    // cache: 'force-cache',
+  // });
+  // const messages = await response.json();
+
+  // [Using internal backend]
+  // In production mode, it is cached.
+  const messages = getMessages() as MessageDataProps[];
   const totalMessages = messages.length;
 
   return <p>{totalMessages} messages found</p>;
