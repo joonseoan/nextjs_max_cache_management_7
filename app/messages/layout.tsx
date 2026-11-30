@@ -13,7 +13,7 @@ async function MessageCount() {
 
   // [Using internal backend]
   // In production mode, it is cached.
-  const messages = getMessages() as MessageDataProps[];
+  const messages = await getMessages() as MessageDataProps[];
   const totalMessages = messages.length;
 
   return <p>{totalMessages} messages found</p>;
