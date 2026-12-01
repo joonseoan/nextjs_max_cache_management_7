@@ -1,8 +1,3 @@
-// TODO: re-organize cache and uncache in terms of
-// Request memoization, Data cache, Full route cache, Router Cache
-
-
-// Activate no caching.
 import { unstable_noStore } from 'next/cache';
 import Messages from '@/components/messages';
 import { cacheLife } from 'next/cache';
@@ -32,7 +27,6 @@ async function Message() {
   // await connection();
   // 2) revalidate() hook before redirect.
 
-
   // [IMPORTANT]
   // Component-based caching with `revalidate`
   // 'use cache';
@@ -42,7 +36,7 @@ async function Message() {
   // cacheLife({ revalidate: 5 });
 
   // [Deprecated in v16]
-  // activate `dynamic`
+  // activate `dynamic` which is no cache
   // unstable_noStore();
 
   // [IMPORTANT]

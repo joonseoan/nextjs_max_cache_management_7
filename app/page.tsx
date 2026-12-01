@@ -10,7 +10,7 @@
 
     It aims to avoid duplicate requests to a `data source`
     for a single request that is handled by the NextJS server
-  
+
   2. Data Cache
     Data cache is all about storing and reusing data that has been fetched
     from a data source if it has not changed.
@@ -31,9 +31,11 @@
     So when the updated data is there, pages also will be re-rendered but only then,
     last but not least there is router cached again.
 
+
+  [TODO!]
   4. Router Cache
     The key is that it runs in `client side`, not server side.
-    3 cache types above run in the server side.
+    3 cache types above run in the server side, not in the client side.
 
     NextJS store the React server component payload in memory in the browser.
     And, it does that so that navigation between pages can happen faster.
@@ -41,7 +43,7 @@
     a request to the Nextjs server to get that cache.
 
     Without requesting the page to the NextJS server, the cached page and
-    that request to the server can be sped up or
+    that request to the server can be speed up or
     avoided if the page data is already managed on the client side
     and that is the behind the the `router cache`.
 */

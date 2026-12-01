@@ -19,7 +19,6 @@ async function getPosts() {
   const response = await fetch('http://localhost:8080/messages', {
     next: {
       This tag is going to be registered in the browser.
-      
       tags: ['messages']
     }
   });
@@ -52,12 +51,9 @@ export default function NewMessagePage() {
 
     // [TODO]
     // The NextJS will revalidate and throw away any cached data that has this tag.
-
-    // Then need to know where I need to add tab for things below.
-
+    // Then need to know where I need to add tag for things below.
     // And re-organize how to break cache in terms of request memoization, data cache, full route cache, and router cache
     
-    //
     // Can be used in `router handler` and `server action` [IMPORTANT]
     // revalidateTag('...', 'max')를 호출하면, Next.js는 캐시를 "오래됨(stale)" 으로 표시만 하고,
     // 즉시 새 데이터를 가져오지 않습니다. 진짜로 새 데이터를 가져오는 동작은 다음 요청이 해당 캐시에 접근할 때 발생합니다.
@@ -67,7 +63,7 @@ export default function NewMessagePage() {
     // 2. 당신이 페이지를 새로고침하면, 이 새로고침 요청 자체는 즉시 오래된 9개의 상품을 반환합니다 (그래서 당신이 보는 것은 9개입니다).
     //    Or, when we revisit the shopping item list, it still shows 9 items.
     // 3. 동시에 백그라운드에서 데이터베이스에 가서 10개를 가져오기 시작합니다.
-    //    이 과정은 빠를 수도 있고(몇 밀리초), 느릴 수도 있습니다(몇 초) 
+    //    이 과정은 빠를 수도 있고(몇 밀리초), 느릴 수도 있습니다(몇 초)
     //    — 데이터베이스가 얼마나 빠른지, 쿼리가 얼마나 복잡한지에 달려 있습니다.
     // 4. Now, 백그라운드 새로고침이 완료되 (or revisit the shopping item list again)면, 캐시가 10개로 업데이트됩니다.
     //    당신이 다시 한 번 새로고침해야만 비로소 10개를 볼 수 있습니다. 또는 다른 방문자가 그때 페이지에 접근해야 10개를 볼 수 있습니다. 
